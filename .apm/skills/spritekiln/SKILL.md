@@ -79,6 +79,14 @@ Derive those numbers from the brief. The template's body is a starting point, ne
 - Confirm in the `e` view: hip, knee and ankle should sit on a near-straight line.
 - Check where each garment ends — knee, ankle or floor — and that it is deliberate, not mid-shin.
 - Check the silhouette against the brief's build, not the template's.
+- Check hand weapons in both `s` and `e`/`w`: anchor weapon bones inside the fist center
+  (`[0, 0, 0.035]` in `wrist_R`/`wrist_L`) with the haft and blade in the forward-facing Y-Z plane
+  so weapons turn naturally in 3D (`s` foreshortened forward; `e`/`w` full broadside parallel to
+  facing, far-side weapon partly behind the body). Never copy a 2D splash's sideways pose cheat
+  into 3D.
+- On bare-chested builds, blend deltoids and bare upper arms into the torso skin part (via
+  `@shoulder_*`/`@elbow_*` frames) so `lines: depth` does not draw a detached circular shoulder
+  blob.
 
 Edit the spec as text. Change one part or one key per pass.
 
@@ -110,6 +118,9 @@ Return: the job folder path, the render paths, QA warnings left, and what change
 ## Rules
 
 - Palette files resolve at `<specs>/palettes/<name>.yaml`.
+- Before authoring a custom hand weapon, inspect the closest built-in kit (`spritekiln kits <name>`)
+  for its fist bone origin and axis conventions; never replicate a 2D splash's flat sideways weapon
+  pose in 3D.
 - Never ship the template's proportions unmodified: every spec states its own height, width and
   leg length, and the audit above passes before animating.
 - A silhouette that could belong to any humanoid of the same height is a rejection. Every design
